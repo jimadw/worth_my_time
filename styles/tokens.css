@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Archival Cinema Design System — Strict Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-canvas: #0D0D0C;
+  --bg-surface: #161614;
+  --bg-surface-elevated: #1D1C1A;
+  --bg-surface-hover: #201F1C;
+  --border-hairline: #242321;
+  --border-strong: #363430;
+
+  --text-primary: #EDEAE2;
+  --text-secondary: #A19C91;
+  --text-muted: #706C64;
+
+  --accent-coral: #E05A3A;
+  --accent-coral-dim: rgba(224, 90, 58, 0.14);
+  --accent-gold: #D4AF37;
+  --accent-gold-dim: rgba(212, 175, 55, 0.12);
+
+  /* Typography */
+  --font-serif: "Instrument Serif", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Geometry (Strict anti-bubbly: 0px to 4px max) */
+  --radius-sharp: 0px;
+  --radius-crisp: 2px;
+  --radius-subtle: 4px;
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --workspace-max-w: 1360px;
+
+  /* Z-Index Spatial Layers (0-4) */
+  --z-ambient: 0;
+  --z-workspace: 10;
+  --z-controls: 20;
+  --z-drawer-backdrop: 39;
+  --z-drawer: 40;
+  --z-utility: 50;
+  --z-modal: 60;
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Tabular Monospace Utility */
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom Scrollbars (Subtle Archival) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

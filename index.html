@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is It Worth My Time? — Cross-Media Commitment &amp; Smart Pacing Planner</title>
+  <meta name="description" content="Archival Cinema commitment calculator and cliffhanger-aware Smart Pacing planner for Anime, TV Series, Movies, and Video Games.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0D0C'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' fill='none' stroke='%23242321' stroke-width='1.5'/%3E%3Cpath d='M9 8h14L16 16l7 8H9l7-8z' fill='none' stroke='%23E05A3A' stroke-width='2' stroke-linejoin='miter'/%3E%3Cline x1='12' y1='22' x2='20' y2='22' stroke='%23D4AF37' stroke-width='1.5'/%3E%3C/svg%3E">
+
+  <!-- Archival Cinema Typography (graceful system fallbacks when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <!-- Layer 0: Ambient Backdrop -->
+  <div id="ambient-backdrop" class="ambient-backdrop" aria-hidden="true">
+    <div id="ambient-wash" class="ambient-wash"></div>
+  </div>
+
+  <!-- Layer 1: Persistent Control Layer -->
+  <header id="control-layer" class="control-layer">
+    <div id="header-dock"></div>
+  </header>
+
+  <!-- Layer 2: Primary Workspace -->
+  <main id="workspace-layer" class="workspace-layer">
+    <div id="workspace-root" class="workspace-container"></div>
+  </main>
+
+  <!-- Layer 3: Centered 2-Column Planner Modal -->
+  <div id="drawer-layer" class="drawer-layer" aria-hidden="true"></div>
+
+  <!-- Layer 4: Floating Utility Layer, Quick Overview & Compare Modals -->
+  <div id="utility-layer" class="utility-layer"></div>
+  <div id="overview-layer" class="modal-layer" aria-hidden="true"></div>
+  <div id="modal-layer" class="modal-layer" aria-hidden="true"></div>
+
+  <!-- Data Bundles (Classic scripts for direct file:// & static HTTP compatibility) -->
+  <script defer src="data/curated-catalog.js"></script>
+  <script defer src="data/presets.js"></script>
+
+  <!-- Core Calculation Engines -->
+  <script defer src="src/engine/time-calculator.js"></script>
+  <script defer src="src/engine/smart-pacing.js"></script>
+  <script defer src="src/engine/reverse-budget.js"></script>
+  <script defer src="src/engine/compare-insights.js"></script>
+  <script defer src="src/engine/search-ranker.js"></script>
+  <script defer src="src/engine/url-state.js"></script>
+
+  <!-- Data & Hydration Services -->
+  <script defer src="src/services/jikan-client.js"></script>
+  <script defer src="src/services/tvmaze-client.js"></script>
+  <script defer src="src/services/itunes-client.js"></script>
+  <script defer src="src/services/poster-hydrator.js"></script>
+  <script defer src="src/services/cliffhanger-service.js"></script>
+  <script defer src="src/services/media-adapter.js"></script>
+
+  <!-- UI Components -->
+  <script defer src="src/ui/icons.js"></script>
+  <script defer src="src/ui/poster.js"></script>
+  <script defer src="src/ui/header-dock.js"></script>
+  <script defer src="src/ui/media-grid.js"></script>
+  <script defer src="src/ui/reverse-view.js"></script>
+  <script defer src="src/ui/overview-modal.js"></script>
+  <script defer src="src/ui/deep-dive-drawer.js"></script>
+  <script defer src="src/ui/compare-tray.js"></script>
+  <script defer src="src/ui/compare-modal.js"></script>
+
+  <!-- Application Orchestrator -->
+  <script defer src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+/* ==========================================================================
+   5-Layer Spatial Layout & Responsive Breakpoints (375px / 768px / 1280px)
+   ========================================================================== */
+
+/* Layer 0: Ambient Backdrop */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-ambient);
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.ambient-wash {
+  position: absolute;
+  inset: -15%;
+  opacity: 0;
+  filter: blur(110px);
+  transition: opacity var(--dur-slow) var(--ease-editorial),
+              background var(--dur-slow) var(--ease-editorial);
+  background: radial-gradient(circle at 65% 25%, var(--ambient-tint, transparent) 0%, transparent 62%);
+}
+
+.ambient-wash.is-active {
+  opacity: 0.08;
+}
+
+/* Layer 1: Persistent Control Layer
+   Mobile (< 768px): Brand + mode + category tabs + orientation scroll away;
+   ONLY the compact search + collapsed budget pill bar sticks to top! */
+.control-layer {
+  position: relative;
+  z-index: var(--z-controls);
+}
+
+.header-shell {
+  background-color: rgba(13, 13, 12, 0.94);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-top-band {
+  max-width: var(--workspace-max-w);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.header-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.brand-index {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.brand-orientation {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+/* Category Tabs: horizontal scroll on mobile without overflow */
+.category-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 2px;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Compact Sticky Bar on Mobile (<768px), full control bar on Tablet/Desktop */
+.sticky-action-band {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-controls);
+  background-color: rgba(13, 13, 12, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.sticky-action-inner {
+  max-width: var(--workspace-max-w);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sticky-primary-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* Tablet & Desktop: header dock sticks cleanly */
+@media (min-width: 768px) {
+  .control-layer {
+    position: sticky;
+    top: 0;
+    background-color: rgba(13, 13, 12, 0.95);
+    backdrop-filter: blur(10px);
+  }
+
+  .sticky-action-band {
+    position: static;
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+
+  .header-top-band {
+    padding: var(--space-3) var(--space-6);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sticky-action-inner {
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .sticky-primary-row {
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1280px) {
+  .header-top-band,
+  .sticky-action-inner {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+/* Layer 2: Primary Workspace */
+.workspace-layer {
+  position: relative;
+  z-index: var(--z-workspace);
+}
+
+.workspace-container {
+  max-width: var(--workspace-max-w);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) 104px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .workspace-container {
+    padding: var(--space-6) var(--space-6) 112px;
+  }
+
+  .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 1280px) {
+  .workspace-container {
+    padding: var(--space-6) var(--space-8) 124px;
+  }
+
+  .media-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* Layer 3: Deep Dive Slide-Over Drawer */
+.drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  pointer-events: none;
+}
+
+.drawer-layer.is-open {
+  pointer-events: auto;
+}
+
+/* Layer 4: Floating Utility Layer & Compare Modal */
+.utility-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-utility);
+  pointer-events: none;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  pointer-events: none;
+}
+
+.modal-layer.is-open {
+  pointer-events: auto;
+}
